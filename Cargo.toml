@@ -1,8 +1,8 @@
 [package]
 name = "armature-azure"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2024"
-rust-version = "1.94.1"
+rust-version = "1.100"
 authors = ["Joseph Quinn <quinn.josephr@proton.me>"]
 license = "Apache-2.0"
 repository = "https://github.com/quinnjr/armature-azure"
@@ -14,7 +14,6 @@ categories = ["web-programming", "asynchronous"]
 [dependencies]
 # Async runtime
 tokio = { version = "1.53", features = ["sync"] }
-async-trait = "0.1"
 futures = "0.3"
 
 # Azure SDK core
