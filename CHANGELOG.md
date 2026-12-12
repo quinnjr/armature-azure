@@ -9,6 +9,11 @@ Earlier changes are recorded in the workspace [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- The `cosmos` feature resolves again: the `azure_data_cosmos` requirement is now 1.0 instead of 1.1, because 1.1.1 depends on a yanked `azure_data_cosmos_macros` release.
+- Every Azure feature builds again: `azure_core_macros` 1.0.0 needs `syn`'s `extra-traits` feature without enabling it, so the `auth` feature now enables it.
+
 ## [0.5.0] - 2026-12-04
 
 ### Changed
