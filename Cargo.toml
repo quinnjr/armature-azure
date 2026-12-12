@@ -23,7 +23,11 @@ azure_identity = { version = "1.0", optional = true }
 # Azure services (all optional)
 azure_storage_blob = { version = "1.1", optional = true }
 azure_storage_queue = { version = "1.1", optional = true }
-azure_data_cosmos = { version = "1.1", optional = true }
+# "1.0", not "1.1": azure_data_cosmos 1.1.0 is yanked and 1.1.1 needs
+# azure_data_cosmos_macros ^1.1.0, whose only 1.1 release is yanked, so a
+# "1.1" requirement cannot resolve. "1.0" resolves to 1.0.0 today and picks
+# up a fixed 1.1.x automatically.
+azure_data_cosmos = { version = "1.0", optional = true }
 # Service Bus talks to the REST API directly (src/servicebus.rs) with Shared
 # Access Signatures. The azure_messaging_servicebus SDK is not used: its newest
 # release (0.21) needs azure_core 0.21, which logs live authorization headers at
@@ -70,3 +74,10 @@ security = ["keyvault"]
 # All services
 all = ["storage", "messaging", "data", "security"]
 
+# Workaround, see build.rs: azure_core_macros 1.0.0 derives Debug on syn 2
+# types without enabling syn's `extra-traits` feature. It compiled only while
+# another proc-macro (tracing-attributes <= 0.1.31) enabled it; 0.1.32 moved
+# to syn 3. Proc-macros share host-side features with build-dependencies, so
+# this turns the feature back on for azure_core_macros.
+[build-dependencies]
+syn = { version = "2", default-features = false, features = ["extra-traits"] }
